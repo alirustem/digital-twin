@@ -17,10 +17,37 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+const siteUrl = "https://alirustem.com";
+const title = "Ali Rustem · IP/MPLS, automation, applied AI";
+const description =
+  "Senior IP/MPLS engineer in Ottawa. Service-provider routing, Python automation, and applied AI. Nokia, from Istanbul to Kanata.";
+const previewImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Ali Rustem, senior IP/MPLS engineer. Cartoon portrait in a network lab.",
+};
+
 export const metadata: Metadata = {
-  title: "Ali Rustem · IP/MPLS, automation, applied AI",
-  description:
-    "Senior IP/MPLS engineer in Ottawa. Service-provider routing, Python automation, and applied AI. Nokia, from Istanbul to Kanata.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Ali Rustem",
+    locale: "en_CA",
+    title,
+    description,
+    images: [previewImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [previewImage],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
