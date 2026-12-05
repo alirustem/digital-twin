@@ -104,7 +104,7 @@ export const protocolGroups: StackGroup[] = [
 
 export const toolboxGroups: StackGroup[] = [
   { name: "lab", tone: "amber", items: ["Ixia IxNetwork", "Spirent TestCenter", "Containerlab", "EVE-NG", "Wireshark"] },
-  { name: "code", tone: "cable", items: ["Python", "Network automation", "Git", "Linux"] },
+  { name: "code", tone: "cable", items: ["Python", "Netmiko", "Network automation", "Git", "Linux"] },
   { name: "ai", tone: "phosphor", items: ["RAG", "Applied LLMs"] },
 ];
 
