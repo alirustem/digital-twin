@@ -202,7 +202,7 @@ function About() {
 
 function Journey() {
   return (
-    <Section id="journey" index="04  /  JOURNEY" title="Traceroute, with better snacks." aside="Ottawa, back through Istanbul and Amman, to Aleppo. Packets have taken worse paths.">
+    <Section id="journey" index="04  /  JOURNEY" title="Every hop, newest first." aside="Ottawa, back through Istanbul and Amman, to Aleppo. Packets have taken worse paths.">
       <ol className="relative ml-3 border-l-2 border-cable/80">
         {hops.map((hop) => (
           <li key={hop.n} className="relative mb-8 ml-10 last:mb-0">
