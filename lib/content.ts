@@ -93,35 +93,14 @@ export const hops: Hop[] = [
   },
 ];
 
-export const books = [
-  { title: "Python", tag: "AUTOMATION", tone: "cable" },
-  { title: "Generative AI", tag: "APPLIED", tone: "phosphor" },
-  { title: "Automation", tag: "APIs & TOOLING", tone: "amber" },
-  { title: "IP/MPLS", tag: "THE MUG WAS RIGHT", tone: "shirt" },
+export const protocolGroups = [
+  { name: "routing", tone: "phosphor", items: ["OSPF", "IS-IS", "BGP"] },
+  { name: "mpls / te", tone: "amber", items: ["RSVP-TE", "LDP", "Segment Routing", "Traffic engineering"] },
+  { name: "services", tone: "cable", items: ["L2/L3 VPN", "EVPN", "VXLAN"] },
+  { name: "edge / ops", tone: "shirt", items: ["IPsec", "QoS", "BNG", "DHCP", "RADIUS", "IGMP/PIM"] },
 ] as const;
 
-export const skills = [
-  "OSPF",
-  "IS-IS",
-  "BGP",
-  "RSVP-TE",
-  "LDP",
-  "Segment Routing",
-  "L2/L3 VPN",
-  "EVPN",
-  "VXLAN",
-  "IPsec",
-  "QoS",
-  "Traffic engineering",
-  "BNG",
-  "DHCP",
-  "RADIUS",
-  "IGMP/PIM",
-  "Python",
-  "Network automation",
-  "RAG",
-  "Applied LLMs",
-];
+export const toolbox = ["Python", "Network automation", "RAG", "Applied LLMs"];
 
 export const languages = [
   { code: "ar", name: "Arabic", level: "Native / bilingual" },

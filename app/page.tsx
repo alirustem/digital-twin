@@ -2,7 +2,6 @@ import { Footer, Header, Out, Section } from "@/components/Chrome";
 import { PingForm } from "@/components/PingForm";
 import {
   ambition,
-  books,
   certificateRoute,
   education,
   fiveG,
@@ -11,7 +10,8 @@ import {
   languages,
   nokiaLogo,
   profile,
-  skills,
+  protocolGroups,
+  toolbox,
   sra,
   sraGates,
   type ExamLink,
@@ -233,27 +233,42 @@ function Journey() {
 }
 
 function Expertise() {
+  const tones = {
+    phosphor: "border-l-phosphor",
+    amber: "border-l-amber",
+    cable: "border-l-cable",
+    shirt: "border-l-shirt",
+  } as const;
   return (
-    <Section id="expertise" index="02  /  CRAFT" title="What the bench is covered in." aside="The book stack is not a metaphor. It is a pile.">
-      <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <ul className="space-y-3">
-          {books.map((book) => (
-            <li key={book.title} className={`spine ${book.tone}`}>
-              <span className="font-display text-2xl">{book.title}</span>
-              <span className="font-mono text-[10px] tracking-widest text-dim">{book.tag}</span>
-            </li>
-          ))}
-        </ul>
-        <div>
-          <ul className="flex flex-wrap gap-2">
-            {skills.map((skill, index) => (
-              <li
-                key={skill}
-                className={`border border-paper/20 border-l-4 bg-panel px-3 py-1.5 font-mono text-sm text-paper ${
-                  ["border-l-phosphor", "border-l-amber", "border-l-cable", "border-l-shirt"][index % 4]
-                }`}
-              >
-                {skill}
+    <Section id="expertise" index="02  /  CRAFT" title="What the bench is covered in." aside="Two stacks: the one packets run on, and the one I build with.">
+      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <div className="border border-paper/15 bg-black/50 p-4 font-mono text-sm leading-6">
+          <p className="text-phosphor">$ show protocols</p>
+          <p className="text-paper">Protocols I speak fluently</p>
+          <dl className="mt-3 space-y-3 [&_dd]:m-0">
+            {protocolGroups.map((group) => (
+              <div key={group.name}>
+                <dt className="text-dim">{group.name}</dt>
+                <dd>
+                  <ul className="mt-1 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <li key={item} className={`border border-paper/20 border-l-4 bg-panel px-3 py-1 text-paper ${tones[group.tone]}`}>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="border border-paper/15 bg-black/50 p-4 font-mono text-sm leading-6">
+          <p className="text-phosphor">$ ls ~/toolbox</p>
+          <p className="text-paper">Toolbox</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {toolbox.map((item) => (
+              <li key={item} className="border border-paper/20 border-l-4 border-l-phosphor bg-panel px-3 py-1 text-paper">
+                {item}
               </li>
             ))}
           </ul>
