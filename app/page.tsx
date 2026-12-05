@@ -10,10 +10,8 @@ import {
   ipCatalog,
   languages,
   nokiaLogo,
-  paper,
   profile,
   profiles,
-  researchNotes,
   skills,
   sra,
   sraGates,
@@ -303,41 +301,52 @@ function Ambition() {
 function Work() {
   return (
     <Section id="work" index="05  /  WORK" title="Proof, not a mood board." aside="If it has a URL on the resume, it has a URL here.">
-      <article className="border border-amber/50 bg-panel p-6">
-        <p className="font-mono text-xs text-amber">RESEARCH · {paper.when}</p>
-        <h3 className="font-display mt-2 text-3xl leading-tight">
-          <Out href={paper.href}>{paper.title}</Out>
-        </h3>
-        <p className="mt-3">
-          <Out href={paper.href}>{paper.venue}</Out>
-        </p>
-        <p className="mt-2 font-mono text-sm text-dim">
-          ISBN <Out href={paper.href}>{paper.isbn}</Out>
-        </p>
-      </article>
-
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+      <div className="space-y-4">
         {education.map((item) => (
-          <article key={item.title} className="border border-paper/15 bg-panel p-5">
-            <p className="font-mono text-xs text-dim">{item.when}</p>
-            <h3 className="font-display mt-2 text-xl">{item.title}</h3>
+          <article
+            key={item.title}
+            className={`border bg-panel p-6 ${item.dissertation ? "border-amber/50" : "border-paper/15"}`}
+          >
+            <p className="font-mono text-xs text-amber">{item.when}</p>
+            <h3 className="font-display mt-2 text-3xl leading-tight">{item.title}</h3>
             <p className="mt-2">{item.org}</p>
-            <p className="font-mono text-sm text-dim">{item.detail}</p>
+            <p className="font-mono text-sm text-dim">{item.place}</p>
+
+            {item.dissertation && (
+              <div className="mt-5 border-l-2 border-phosphor pl-4">
+                <p className="font-mono text-xs text-phosphor">DISSERTATION · {item.dissertation.when}</p>
+                <p className="mt-1 text-lg leading-snug text-paper">{item.dissertation.title}</p>
+                <p className="mt-1 font-mono text-sm text-dim">Tools: {item.dissertation.tools}</p>
+              </div>
+            )}
+
+            {item.publication && (
+              <div className="mt-5 border-l-2 border-amber pl-4">
+                <p className="font-mono text-xs text-amber">PUBLICATION · {item.publication.when}</p>
+                <p className="mt-1 text-lg leading-snug">
+                  <Out href={item.publication.href}>{item.publication.title}</Out>
+                </p>
+                <p className="mt-1 text-paper/90">{item.publication.venue}</p>
+                <p className="mt-1 font-mono text-sm text-dim">ISBN {item.publication.isbn}</p>
+              </div>
+            )}
+
+            {item.projects && (
+              <details className="mt-5 border border-paper/15 bg-black/30 p-5">
+                <summary className="cursor-pointer font-mono text-sm text-phosphor">
+                  Research projects ({item.projects.items.length})
+                </summary>
+                <ul className="mt-4 space-y-2 text-paper/90">
+                  {item.projects.items.map((project) => (
+                    <li key={project}>{project}</li>
+                  ))}
+                </ul>
+                <p className="mt-3 font-mono text-sm text-dim">Tools: {item.projects.tools}</p>
+              </details>
+            )}
           </article>
         ))}
       </div>
-
-      <details className="mt-4 border border-paper/15 bg-black/30 p-5">
-        <summary className="cursor-pointer font-mono text-sm text-phosphor">
-          The rest of the degrees, if you are into that
-        </summary>
-        <ul className="mt-4 space-y-2 text-paper/90">
-          {researchNotes.map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
-        <p className="mt-3 font-mono text-xs text-dim">No public URL on the resume for these. The paper above is the one that shipped.</p>
-      </details>
 
       <ul className="mt-4 grid gap-4 md:grid-cols-2">
         {profiles.map((item) => (

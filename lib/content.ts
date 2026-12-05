@@ -63,7 +63,7 @@ export const hops: Hop[] = [
     place: "Istanbul, Turkey",
     lines: [
       "Graduate work in telecom, including the delay-aware LTE high-speed railway research that became a conference paper.",
-      "GPA 3.0/4.0. Tools of the era: OMNeT++, HFSS, AWR, and MATLAB.",
+      "Tools of the era: OMNeT++, HFSS, AWR, and MATLAB.",
     ],
     note: "Hops 03 and 04 overlapped. Istanbul ran both. Rude, but efficient.",
   },
@@ -159,34 +159,56 @@ export const ambition = [
   },
 ];
 
-export const education = [
+export type Study = {
+  title: string;
+  org: string;
+  place: string;
+  when: string;
+  dissertation?: { title: string; when: string; tools: string };
+  publication?: typeof paper;
+  projects?: { items: string[]; tools: string };
+};
+
+export const education: Study[] = [
   {
     title: "MSc, Telecommunication Engineering",
     org: "Istanbul Technical University",
+    place: "Istanbul, Turkey",
     when: "Jan 2015 — Jan 2018",
-    detail: "Istanbul, Turkey · 3.0/4.0",
+    dissertation: {
+      title: "Dynamic Optimization of Radio Resource Management in LTE-Based High-Speed Railway Networks",
+      when: "Dec 2016 — Jul 2017",
+      tools: "MATLAB",
+    },
+    publication: paper,
+    projects: {
+      items: [
+        "VeinsLTE: A Heterogeneous Vehicular Networks Simulator for Intelligent Transportation Systems. A Research and Evaluation Study, May 2015",
+        "Miniaturized Square-Spiral Microstrip Antenna for WLAN Dongle Devices, May 2015",
+        "Active Noise Control System in Car Cabins, Dec 2015",
+        "A Utility Proportional Fairness Approach for Resource Allocation in 4G-LTE, May 2016",
+        "Delay-Aware Network Optimization in LTE Based High-Speed Railway Wireless Networks, Apr 2017",
+      ],
+      tools: "OMNeT++, HFSS, AWR Design Environment, MATLAB",
+    },
   },
   {
     title: "BSc, Telecommunication Engineering",
     org: "University of Aleppo",
+    place: "Aleppo, Syria",
     when: "Sep 2008 — Feb 2013",
-    detail: "Aleppo, Syria",
+    dissertation: {
+      title: "Vehicle Tracking and Positioning System with Smart Ticketing Service",
+      when: "Oct 2011 — Jul 2012",
+      tools: "BASCOM-AVR, C++, MATLAB",
+    },
   },
   {
-    title: "Scientific Baccalaureate, 95%",
+    title: "Scientific Baccalaureate",
     org: "Aleppo American College",
+    place: "Aleppo, Syria",
     when: "July 2007",
-    detail: "Aleppo, Syria",
   },
-];
-
-export const researchNotes = [
-  "VeinsLTE: a heterogeneous vehicular-network simulator study, May 2015.",
-  "Miniaturized square-spiral microstrip antenna for WLAN dongle devices, May 2015.",
-  "Active noise control in car cabins, Dec 2015.",
-  "Utility proportional fairness for resource allocation in 4G-LTE, May 2016.",
-  "MSc dissertation: dynamic radio resource management in LTE-based high-speed railway networks, Dec 2016 — Jul 2017. MATLAB.",
-  "BSc dissertation: vehicle tracking and positioning with a smart ticketing service, Oct 2011 — Jul 2012. BASCOM-AVR and MATLAB.",
 ];
 
 export const profiles = [
