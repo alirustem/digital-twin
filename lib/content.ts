@@ -1,7 +1,7 @@
 export const profile = {
   name: "Ali Rustem",
   role: "Senior TEC Engineer, IP IXR-SAR",
-  headline: "Senior IP/MPLS Engineer",
+  headline: "Senior IP/MPLS Network Engineer",
   location: "Ottawa, Ontario, Canada",
   email: "alooshe.rstm@gmail.com",
   linkedin: "https://www.linkedin.com/in/alirustem/",
