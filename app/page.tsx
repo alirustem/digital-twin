@@ -59,7 +59,7 @@ function Hero() {
           </h1>
           <div className="mt-3 h-1.5 w-40 bg-shirt" />
           <p className="mt-6 max-w-xl text-2xl leading-snug text-paper">
-            Plumber of the AI stack: when the network leaks, I&apos;m the one they call.
+            Plumber in the AI stack: when the network leaks, I&apos;m the one they call.
           </p>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-dim">
             Father first. Engineer by profession. Builder by instinct. Years of
