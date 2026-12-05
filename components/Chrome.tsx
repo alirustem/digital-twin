@@ -5,7 +5,7 @@ const nav = [
   ["Journey", "#journey"],
   ["Craft", "#expertise"],
   ["Ambition", "#ambition"],
-  ["Work", "#work"],
+  ["Academic", "#academic"],
   ["Certificates", "#credentials"],
   ["Ping", "#contact"],
 ];

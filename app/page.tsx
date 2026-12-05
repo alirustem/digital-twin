@@ -31,7 +31,7 @@ export default function HomePage() {
         <Journey />
         <Expertise />
         <Ambition />
-        <Work />
+        <Academic />
         <Credentials />
         <Contact />
       </main>
@@ -298,9 +298,9 @@ function Ambition() {
   );
 }
 
-function Work() {
+function Academic() {
   return (
-    <Section id="work" index="05  /  WORK" title="Proof, not a mood board." aside="If it has a URL on the resume, it has a URL here.">
+    <Section id="academic" index="05  /  ACADEMIC" title="Before the lab, the lecture hall." aside="Three schools, two dissertations, one paper that shipped.">
       <div className="space-y-4">
         {education.map((item) => (
           <article
