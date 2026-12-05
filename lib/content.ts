@@ -93,14 +93,20 @@ export const hops: Hop[] = [
   },
 ];
 
-export const protocolGroups = [
-  { name: "routing", tone: "phosphor", items: ["OSPF", "IS-IS", "BGP"] },
-  { name: "mpls / te", tone: "amber", items: ["RSVP-TE", "LDP", "Segment Routing", "Traffic engineering"] },
-  { name: "services", tone: "cable", items: ["L2/L3 VPN", "EVPN", "VXLAN"] },
-  { name: "edge / ops", tone: "shirt", items: ["IPsec", "QoS", "BNG", "DHCP", "RADIUS", "IGMP/PIM"] },
-] as const;
+export type StackGroup = { name: string; tone: "phosphor" | "amber" | "cable" | "shirt"; items: string[] };
 
-export const toolbox = ["Python", "Network automation", "RAG", "Applied LLMs"];
+export const protocolGroups: StackGroup[] = [
+  { name: "routing", tone: "phosphor", items: ["OSPF", "IS-IS", "BGP", "MP-BGP", "BFD", "ECMP", "Route reflection", "Routing policy"] },
+  { name: "mpls / te", tone: "amber", items: ["RSVP-TE", "LDP", "Segment Routing", "SR-TE", "TI-LFA", "Fast Reroute", "Traffic engineering"] },
+  { name: "services", tone: "cable", items: ["L2/L3 VPN", "VPLS", "VPRN", "Epipe", "Pseudowires", "EVPN", "VXLAN"] },
+  { name: "edge / ops", tone: "shirt", items: ["IPsec", "QoS", "BNG", "DHCP", "RADIUS", "IGMP/PIM", "LACP", "VRRP", "PTP/SyncE", "SNMP"] },
+];
+
+export const toolboxGroups: StackGroup[] = [
+  { name: "lab", tone: "amber", items: ["Ixia IxNetwork", "Spirent TestCenter", "Containerlab", "Wireshark", "SR OS MD-CLI"] },
+  { name: "code", tone: "cable", items: ["Python", "Network automation", "Git", "Linux", "Playwright", "FastAPI", "Next.js"] },
+  { name: "ai", tone: "phosphor", items: ["RAG", "Applied LLMs"] },
+];
 
 export const languages = [
   { code: "ar", name: "Arabic", level: "Native / bilingual" },

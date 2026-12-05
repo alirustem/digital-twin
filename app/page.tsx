@@ -11,10 +11,11 @@ import {
   nokiaLogo,
   profile,
   protocolGroups,
-  toolbox,
+  toolboxGroups,
   sra,
   sraGates,
   type ExamLink,
+  type StackGroup,
 } from "@/lib/content";
 
 export default function HomePage() {
@@ -232,47 +233,44 @@ function Journey() {
   );
 }
 
+const toneBorder = {
+  phosphor: "border-l-phosphor",
+  amber: "border-l-amber",
+  cable: "border-l-cable",
+  shirt: "border-l-shirt",
+} as const;
+
+function StackBox({ prompt, label, groups }: { prompt: string; label: string; groups: StackGroup[] }) {
+  return (
+    <div className="border border-paper/15 bg-black/50 p-4 font-mono text-sm leading-6">
+      <p className="text-phosphor">{prompt}</p>
+      <p className="text-paper">{label}</p>
+      <dl className="mt-3 space-y-3 [&_dd]:m-0">
+        {groups.map((group) => (
+          <div key={group.name}>
+            <dt className="text-dim">{group.name}</dt>
+            <dd>
+              <ul className="mt-1 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li key={item} className={`border border-paper/20 border-l-4 bg-panel px-3 py-1 text-paper ${toneBorder[group.tone]}`}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function Expertise() {
-  const tones = {
-    phosphor: "border-l-phosphor",
-    amber: "border-l-amber",
-    cable: "border-l-cable",
-    shirt: "border-l-shirt",
-  } as const;
   return (
     <Section id="expertise" index="02  /  CRAFT" title="What the bench is covered in." aside="Two stacks: the one packets run on, and the one I build with.">
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className="border border-paper/15 bg-black/50 p-4 font-mono text-sm leading-6">
-          <p className="text-phosphor">$ show protocols</p>
-          <p className="text-paper">Protocols I speak fluently</p>
-          <dl className="mt-3 space-y-3 [&_dd]:m-0">
-            {protocolGroups.map((group) => (
-              <div key={group.name}>
-                <dt className="text-dim">{group.name}</dt>
-                <dd>
-                  <ul className="mt-1 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <li key={item} className={`border border-paper/20 border-l-4 bg-panel px-3 py-1 text-paper ${tones[group.tone]}`}>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div className="border border-paper/15 bg-black/50 p-4 font-mono text-sm leading-6">
-          <p className="text-phosphor">$ ls ~/toolbox</p>
-          <p className="text-paper">Toolbox</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {toolbox.map((item) => (
-              <li key={item} className="border border-paper/20 border-l-4 border-l-phosphor bg-panel px-3 py-1 text-paper">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <StackBox prompt="$ show protocols" label="Protocols I speak fluently" groups={protocolGroups} />
+        <StackBox prompt="$ ls ~/toolbox" label="Toolbox" groups={toolboxGroups} />
       </div>
     </Section>
   );
