@@ -19,6 +19,10 @@ npm run build
 
 The site is written to `out/`. Cloudflare Pages publishes that directory and the `functions/` proxy with it.
 
+## Link previews and search
+
+Open Graph and Twitter tags live in `app/layout.tsx`. `app/robots.ts` and `app/sitemap.ts` build `robots.txt` and `sitemap.xml` into `out/`. The preview image `public/og-image.png` (1200x630) is a screenshot of `scripts/og-image.html` at that size; edit the HTML and re-capture it if the headline changes.
+
 ## PING
 
 The contact form is on the home page. Name and message are required. Email is optional. The browser posts to `/api/ping`. A Cloudflare Pages Function checks the request and calls the private Worker `alirustem-ping-mailer`, which delivers the message to the verified Gmail destination.
