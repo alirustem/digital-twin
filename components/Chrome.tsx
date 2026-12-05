@@ -2,9 +2,9 @@ import { profile } from "@/lib/content";
 
 const nav = [
   ["About", "#about"],
-  ["Journey", "#journey"],
   ["Craft", "#expertise"],
   ["Ambition", "#ambition"],
+  ["Journey", "#journey"],
   ["Academic", "#academic"],
   ["Certificates", "#credentials"],
   ["Ping", "#contact"],

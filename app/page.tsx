@@ -27,9 +27,9 @@ export default function HomePage() {
       <main id="top">
         <Hero />
         <About />
-        <Journey />
         <Expertise />
         <Ambition />
+        <Journey />
         <Academic />
         <Credentials />
         <Contact />
@@ -202,7 +202,7 @@ function About() {
 
 function Journey() {
   return (
-    <Section id="journey" index="02  /  JOURNEY" title="Traceroute, with better snacks." aside="Aleppo to Amman to Istanbul to Ottawa. Packets have taken worse paths.">
+    <Section id="journey" index="04  /  JOURNEY" title="Every hop, newest first." aside="Ottawa, back through Istanbul and Amman, to Aleppo. Packets have taken worse paths.">
       <ol className="relative ml-3 border-l-2 border-cable/80">
         {hops.map((hop) => (
           <li key={hop.n} className="relative mb-8 ml-10 last:mb-0">
@@ -234,7 +234,7 @@ function Journey() {
 
 function Expertise() {
   return (
-    <Section id="expertise" index="03  /  CRAFT" title="What the bench is covered in." aside="The book stack is not a metaphor. It is a pile.">
+    <Section id="expertise" index="02  /  CRAFT" title="What the bench is covered in." aside="The book stack is not a metaphor. It is a pile.">
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <ul className="space-y-3">
           {books.map((book) => (
@@ -265,7 +265,7 @@ function Expertise() {
 
 function Ambition() {
   return (
-    <Section id="ambition" index="04  /  AMBITION" title="Networking in. AI on top. Leadership ahead." aside="Same craft. A wider seat.">
+    <Section id="ambition" index="03  /  AMBITION" title="Networking in. AI on top. Leadership ahead." aside="Same craft. A wider seat.">
       <div className="max-w-3xl space-y-4 text-lg leading-relaxed">
         <p className="text-xl leading-snug text-paper">
           I understand how complex technology behaves, why a customer needs it, and I want to help shape what gets built next.
