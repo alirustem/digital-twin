@@ -93,34 +93,19 @@ export const hops: Hop[] = [
   },
 ];
 
-export const books = [
-  { title: "Python", tag: "AUTOMATION", tone: "cable" },
-  { title: "Generative AI", tag: "APPLIED", tone: "phosphor" },
-  { title: "Automation", tag: "APIs & TOOLING", tone: "amber" },
-  { title: "IP/MPLS", tag: "THE MUG WAS RIGHT", tone: "shirt" },
-] as const;
+export type StackGroup = { name: string; tone: "phosphor" | "amber" | "cable" | "shirt"; items: string[] };
 
-export const skills = [
-  "OSPF",
-  "IS-IS",
-  "BGP",
-  "RSVP-TE",
-  "LDP",
-  "Segment Routing",
-  "L2/L3 VPN",
-  "EVPN",
-  "VXLAN",
-  "IPsec",
-  "QoS",
-  "Traffic engineering",
-  "BNG",
-  "DHCP",
-  "RADIUS",
-  "IGMP/PIM",
-  "Python",
-  "Network automation",
-  "RAG",
-  "Applied LLMs",
+export const protocolGroups: StackGroup[] = [
+  { name: "routing", tone: "phosphor", items: ["OSPF", "IS-IS", "BGP", "MP-BGP", "BFD", "ECMP", "Route reflection", "Routing policy"] },
+  { name: "mpls / te", tone: "amber", items: ["RSVP-TE", "LDP", "Segment Routing", "SR-TE", "TI-LFA", "Fast Reroute", "Traffic engineering"] },
+  { name: "services", tone: "cable", items: ["VPLS", "VPRN", "Epipe", "Pseudowires", "EVPN", "VXLAN"] },
+  { name: "edge / ops", tone: "shirt", items: ["IPsec", "QoS", "BNG", "DHCP", "RADIUS", "IGMP/PIM", "LACP", "VRRP", "PTP/SyncE", "SNMP"] },
+];
+
+export const toolboxGroups: StackGroup[] = [
+  { name: "lab", tone: "amber", items: ["Ixia IxNetwork", "Spirent TestCenter", "Containerlab", "EVE-NG", "Wireshark"] },
+  { name: "code", tone: "cable", items: ["Python", "Netmiko", "Network automation", "Git", "Linux"] },
+  { name: "ai", tone: "phosphor", items: ["RAG", "Applied LLMs"] },
 ];
 
 export const languages = [
