@@ -211,14 +211,6 @@ export const education: Study[] = [
   },
 ];
 
-export const profiles = [
-  { label: "LinkedIn", href: profile.linkedin, note: "The grown-up copy of this page." },
-  { label: "GitHub", href: profile.github, note: "Public repos are still booting. The interesting failures live in the lab." },
-  { label: "Nokia", href: "https://nokia.com/", note: "Where the craft got deep." },
-  { label: "V-Count", href: "https://v-count.com/", note: "Pre-sales era. Demos had to work." },
-  { label: "SMART Co.", href: "http://www.ses-jo.com/", note: "The resume link on that chapter." },
-];
-
 export type ExamLink = { name: string; href: string; note?: string; highlight?: boolean };
 
 export const nokiaLogo = "/nokia-logo.png";

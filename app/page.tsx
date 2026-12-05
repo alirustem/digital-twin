@@ -11,7 +11,6 @@ import {
   languages,
   nokiaLogo,
   profile,
-  profiles,
   skills,
   sra,
   sraGates,
@@ -350,22 +349,6 @@ function Academic() {
         ))}
       </div>
 
-      <ul className="mt-4 grid gap-4 md:grid-cols-2">
-        {profiles.map((item) => (
-          <li key={item.label} className="border border-paper/15 bg-panel p-5">
-            <Out href={item.href} className="font-display text-2xl text-phosphor no-underline hover:text-amber">
-              {item.label}
-            </Out>
-            <p className="mt-2 text-dim">{item.note}</p>
-          </li>
-        ))}
-        <li className="border border-paper/15 bg-panel p-5">
-          <a href={profile.resume} className="font-display text-2xl text-phosphor no-underline hover:text-amber">
-            Resume PDF
-          </a>
-          <p className="mt-2 text-dim">The full document, phone number included, sarcasm sold separately.</p>
-        </li>
-      </ul>
     </Section>
   );
 }
@@ -504,13 +487,17 @@ function Contact() {
         Found a bug in my thinking? Have an interesting opportunity? Or just want to argue about BGP? My inbox is open.
       </p>
       <PingForm />
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Out href={`mailto:${profile.email}`} className="border border-phosphor/50 bg-panel p-5 no-underline hover:border-amber">
           <span className="font-mono text-xs text-phosphor">EMAIL</span>
           <span className="mt-2 block break-all text-lg text-paper">{profile.email}</span>
         </Out>
         <Out href={profile.linkedin} className="border border-paper/15 bg-panel p-5 no-underline hover:border-amber">
           <span className="font-mono text-xs text-cable">LINKEDIN</span>
+          <span className="mt-2 block text-lg text-paper">alirustem</span>
+        </Out>
+        <Out href={profile.github} className="border border-paper/15 bg-panel p-5 no-underline hover:border-amber">
+          <span className="font-mono text-xs text-shirt">GITHUB</span>
           <span className="mt-2 block text-lg text-paper">alirustem</span>
         </Out>
         <a href={profile.resume} className="border border-paper/15 bg-panel p-5 no-underline hover:border-amber">
