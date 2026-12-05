@@ -20,12 +20,12 @@ const mono = JetBrains_Mono({
 const siteUrl = "https://alirustem.com";
 const title = "Ali Rustem · IP/MPLS, automation, applied AI";
 const description =
-  "Senior IP/MPLS engineer in Ottawa. Service-provider routing, Python automation, and applied AI. Nokia, from Istanbul to Kanata.";
+  "Senior IP/MPLS network engineer in Ottawa. Service-provider routing, Python automation, and applied AI. Nokia, from Istanbul to Kanata.";
 const previewImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Ali Rustem, senior IP/MPLS engineer. Cartoon portrait in a network lab.",
+  alt: "Ali Rustem, senior IP/MPLS network engineer. Cartoon portrait in a network lab.",
 };
 
 export const metadata: Metadata = {

@@ -149,13 +149,13 @@ function About() {
               <dt className="text-dim">role</dt>
               <dd className="min-w-0">Father. Engineer. Builder.</dd>
               <dt className="text-dim">title</dt>
-              <dd className="min-w-0">Senior IP/MPLS Engineer</dd>
+              <dd className="min-w-0">Senior Network Engineer</dd>
               <dt className="text-dim">loc</dt>
               <dd className="min-w-0">Ottawa, Canada</dd>
               <dt className="text-dim">org</dt>
               <dd className="min-w-0"><Out href="https://nokia.com/">Nokia</Out></dd>
               <dt className="text-dim">core</dt>
-              <dd className="min-w-0">IP/MPLS, SR, VPN, EVPN</dd>
+              <dd className="min-w-0">IP/MPLS, SR, VPN, IPsec</dd>
               <dt className="text-dim">tools</dt>
               <dd className="min-w-0">Python, RAG, AI agents</dd>
               <dt className="text-dim">next</dt>
