@@ -7,7 +7,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/alirustem/",
   github: "https://github.com/alirustem",
   resume: "/Ali-Rustem-resume.pdf",
-  portrait: "/ali-eng-cartoon.png",
+  portrait: "/ali-eng-cartoon.webp",
 };
 
 export const paper = {

@@ -16,3 +16,5 @@ worker/.dev.vars
 worker/.dev.vars.*
 docs/*.private.md
 manifesto.md
+# TypeScript incremental build cache
+*.tsbuildinfo
