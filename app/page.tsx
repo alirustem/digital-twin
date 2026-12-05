@@ -176,7 +176,8 @@ function About() {
           </ul>
         </div>
       </div>
-      <div className="mt-8 max-w-xl border border-paper/15 bg-black/50 p-4 font-mono text-sm leading-6">
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
+      <div className="border border-paper/15 bg-black/50 p-4 font-mono text-sm leading-6">
         <p className="text-phosphor">$ uptime</p>
         <p className="text-paper">38 years. Aleppo, Amman, Istanbul, Ottawa.</p>
         <p>
@@ -184,6 +185,17 @@ function About() {
           <span className="text-phosphor">dad</span>
         </p>
         <p className="text-dim">Background processes: engineering, AI, ambition</p>
+      </div>
+      <div className="border border-paper/15 bg-black/50 p-4 font-mono text-sm leading-6">
+        <p className="text-phosphor">$ locale</p>
+        {languages.map((language) => (
+          <p key={language.code}>
+            <span className="text-phosphor">{language.code}</span>
+            <span className="text-paper"> {language.name}</span>
+            <span className="text-dim"> — {language.level}</span>
+          </p>
+        ))}
+      </div>
       </div>
     </Section>
   );
@@ -246,16 +258,6 @@ function Expertise() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 border border-paper/15 bg-black/40 p-4 font-mono text-sm">
-            <p className="text-dim">$ locale</p>
-            {languages.map((language) => (
-              <p key={language.code} className="mt-1">
-                <span className="text-phosphor">{language.code}</span>
-                <span className="text-paper"> {language.name}</span>
-                <span className="text-dim"> — {language.level}</span>
-              </p>
-            ))}
-          </div>
         </div>
       </div>
     </Section>
