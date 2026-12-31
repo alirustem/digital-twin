@@ -1,25 +1,42 @@
 import { profile } from "@/lib/content";
 
 const nav = [
-  ["About", "#about"],
-  ["Craft", "#expertise"],
-  ["Ambition", "#ambition"],
-  ["Journey", "#journey"],
-  ["Academic", "#academic"],
-  ["Certificates", "#credentials"],
-  ["Ping", "#contact"],
+  ["About", "/"],
+  ["Craft", "/craft/"],
+  ["Ambition", "/ambition/"],
+  ["Journey", "/journey/"],
+  ["Academic", "/academic/"],
+  ["Certificates", "/certificates/"],
 ];
 
-function Links({ className }: { className: string }) {
+const projects = [
+  ["Technical Support Agent", "/projects/technical-support-agent/"],
+  ["RAG: Ask My Knowledge Base", "/projects/rag/"],
+];
+
+function Items({ items }: { items: string[][] }) {
+  return items.map(([label, href]) => (
+    <li key={href}>
+      <a href={href} className="hover:text-phosphor">
+        {label}
+      </a>
+    </li>
+  ));
+}
+
+function Links({ className, menuClassName }: { className: string; menuClassName: string }) {
   return (
     <ul className={className}>
-      {nav.map(([label, href]) => (
-        <li key={href}>
-          <a href={href} className="hover:text-phosphor">
-            {label}
-          </a>
-        </li>
-      ))}
+      <Items items={nav} />
+      <li className="group relative">
+        <button type="button" className="cursor-pointer group-hover:text-phosphor">
+          Projects ▾
+        </button>
+        <ul className={menuClassName}>
+          <Items items={projects} />
+        </ul>
+      </li>
+      <Items items={[["Ping", "/ping/"]]} />
     </ul>
   );
 }
@@ -28,11 +45,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-paper/15 bg-chassis/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <a href="#top" className="font-mono text-sm text-phosphor">
+        <a href="/" className="font-mono text-sm text-phosphor">
           ali@kanata-lab
           <span className="text-dim">:~$</span>
         </a>
-        <div className="hidden items-center gap-4 md:flex" aria-hidden>
+        <div className="hidden items-center gap-4 xl:flex" aria-hidden>
           <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-dim">
             <span className="led" />PWR
           </span>
@@ -44,14 +61,17 @@ export function Header() {
           </span>
         </div>
         <nav className="hidden md:block" aria-label="Sections">
-          <Links className="flex gap-4 font-mono text-xs tracking-wide text-paper/80" />
+          <Links
+            className="flex gap-4 font-mono text-xs tracking-wide text-paper/80"
+            menuClassName="invisible absolute right-0 top-full w-max space-y-2 border border-paper/20 bg-panel p-4 group-focus-within:visible group-hover:visible"
+          />
         </nav>
         <details className="md:hidden">
           <summary className="cursor-pointer list-none font-mono text-xs text-phosphor">
             MENU
           </summary>
           <nav aria-label="Sections" className="absolute right-4 mt-3 border border-paper/20 bg-panel p-4">
-            <Links className="space-y-2 font-mono text-sm text-paper" />
+            <Links className="space-y-2 font-mono text-sm text-paper" menuClassName="mt-2 space-y-2 pl-3" />
           </nav>
         </details>
       </div>

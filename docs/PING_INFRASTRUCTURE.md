@@ -13,7 +13,7 @@ Do not put secret values in this file, in git, or in logs.
 
 ## Overview and purpose
 
-PING is the contact form in the home page section `#contact`. A visitor can send a plain-text note to Ali. The form is a static part of the Next.js site. Delivery is handled by Cloudflare, not by a server running in this repository.
+PING is the contact form on the `/ping/` page. A visitor can send a plain-text note to Ali. The form is a static part of the Next.js site. Delivery is handled by Cloudflare, not by a server running in this repository.
 
 Requirements of the working system:
 
@@ -297,7 +297,7 @@ Use the same procedure if this error returns. Do not reuse the token from the fa
 
 | File | Responsibility |
 |---|---|
-| `app/page.tsx` | Renders `<PingForm />` in the home page contact section. |
+| `components/Sections.tsx` | Renders `<PingForm />` in the contact section, shown on `/ping/` by `app/ping/page.tsx`. |
 | `components/PingForm.tsx` | Browser form. Loads Turnstile, validates locally, posts JSON to `/api/ping`, and maps the JSON result to visible text. |
 | `lib/ping.ts` | Shared rules: field limits, email composition, origin check, body size, IP normalization, token comparison, Turnstile Siteverify, rate-limit handling, and the authorized mail handler. |
 | `lib/ping.test.mts` | Tests for `lib/ping.ts` and for `worker/dashboard-worker.js`. Also checks that `wrangler.jsonc` still names the fixed mailbox and stays off the public internet. |
