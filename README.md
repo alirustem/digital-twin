@@ -25,7 +25,7 @@ Open Graph and Twitter tags live in `app/layout.tsx`. `app/robots.ts` and `app/s
 
 ## PING
 
-The contact form is on the home page. Name and message are required. Email is optional. The browser posts to `/api/ping`. A Cloudflare Pages Function checks the request and calls the private Worker `alirustem-ping-mailer`, which delivers the message to the verified Gmail destination.
+The contact form is on the `/ping/` page. Name and message are required. Email is optional. The browser posts to `/api/ping`. A Cloudflare Pages Function checks the request and calls the private Worker `alirustem-ping-mailer`, which delivers the message to the verified Gmail destination.
 
 A push to `main` updates the website. It does not update the Worker. Configuration, deployment, and troubleshooting are in [docs/PING_INFRASTRUCTURE.md](docs/PING_INFRASTRUCTURE.md).
 

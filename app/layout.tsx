@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Source_Sans_3, JetBrains_Mono } from "next/font/google";
+import { Footer, Header } from "@/components/Chrome";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -53,7 +54,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a href="#top" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:bg-phosphor focus:px-3 focus:py-2 focus:text-chassis">
+          Skip to content
+        </a>
+        <Header />
+        <main id="top">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
